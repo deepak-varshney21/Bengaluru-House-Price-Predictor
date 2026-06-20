@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Predictor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .heading_box {
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(to right, #1e3a8a, #2563eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Form container */
+        .form-container {
+            max-width: 450px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1e3a8a;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: 1px solid #c7d2fe;
+            outline: none;
+            font-size: 14px;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 5px rgba(37, 99, 235, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #2563eb, #1e40af);
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengaluru House Price Predictor</title>
+</head>
+<body>
+
+<header class="heading_box">
+    <h1>🏠 Bengaluru House Price Predictor</h1>
+
+</header>
+
+<div style="
+    background:#e0f2fe;
+    color:#0c4a6e;
+    padding:12px;
+    margin:15px auto;
+    width:80%;
+    border-left:5px solid #0284c7;
+    border-radius:5px;
+    text-align:center;
+">
+    <strong>📍 Note:</strong>
+    This House Price Predictor is trained on Bengaluru housing market data.
+    Predictions are applicable only for properties located in Bengaluru.
+</div>
+
+<div class="form-container">
+    <h2>Enter House Details</h2>
+
+    <form method="POST">
+
+        <label for="location">Location</label>
+        <select name="location" id="location" required>
+            <option value="">-- Select Location --</option>
+            {% for loc in locations %}
+                <option value="{{ loc }}">{{ loc }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="size">Size (BHK)</label>
+        <input type="number" name="size" placeholder="e.g. 2" required>
+
+        <label for="total_sqft">Total Sqft</label>
+        <input type="number" name="total_sqft" placeholder="e.g. 1200" required>
+
+        <label for="bath">Bathrooms</label>
+        <input type="number" name="bath" placeholder="e.g. 2" required>
+
+        <button type="submit">Predict Price</button>
+
+    </form>
+
+    {% if prediction is not none %}
+    <div style="
+        margin-top:20px;
+        padding:15px;
+        border:2px solid #1e3a8a;
+        border-radius:8px;
+        text-align:center;
+        background:#f1f5ff;
+    ">
+        <strong>Estimated Property Price in Bengaluru</strong>
+        <br><br>
+        <span style="
+            font-size:24px;
+            font-weight:bold;
+            color:#1e40af;
+        ">
+            ₹ {{ prediction | round(2) }} Lakhs
+        </span>
+    </div>
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 Bengaluru House Price Prediction ML Project
+</footer>
+
+</body>
+</html>
